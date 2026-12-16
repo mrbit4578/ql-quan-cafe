@@ -90,8 +90,8 @@ function login() {
   modal.close();$('#paper').innerHTML=''
   root.innerHTML=`<main class="login">
     <aside class="intro"><div class="brand"><img src="/logo.svg" alt="">Thu Xưa</div>
-    <section><div class="eyebrow">CẦN THƠ &nbsp; / &nbsp; CÀ PHÊ THU XƯA</div>
-    <h1>Một ngày mới<br><i>ở quầy quen.</i></h1></section>
+    <section><div class="eyebrow">CÀ PHÊ THU XƯA</div>
+    <h1>Where every cup<br><i>carries a story.</i></h1></section>
     <div class="cup-art"><div></div></div><div class="saucer"></div></aside>
     <section class="login-form"><form id="login"><h2>Đăng nhập</h2><p>Vào quầy quản lý bán hàng</p>
     ${sites.length>1?select('branch','Chi nhánh',sites.map(x=>[x.id,x.name]),branch):''}
