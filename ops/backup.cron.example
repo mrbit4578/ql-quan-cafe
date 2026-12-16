@@ -1,0 +1,7 @@
+# crontab -e for the backup account on an external host. Server time zone applies.
+# .pg_service.conf must define [cafe-backup] and .pgpass must be mode 0600.
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+PGSERVICE=cafe-backup
+BACKUP_DIR=/srv/backup/thu-xua
+15 3 * * * /bin/sh /opt/thu-xua/ops/dump.sh

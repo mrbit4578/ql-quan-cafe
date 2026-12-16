@@ -1,0 +1,31 @@
+
+> thu-xua-pos@1.0.0 test:pg
+> node --test tests/pg.test.js
+
+✔ Seed lặp lại và nhãn ổn định (271.721959ms)
+✔ Chặn phục vụ mở ca, xem doanh thu và sửa giá (119.296668ms)
+✔ Hai máy mở cùng bàn, rollback nếu món sai, một số phiếu (138.671566ms)
+✔ Chung khóa cùng lúc, replay sau đổi version, từ chối tái dùng sai (64.949262ms)
+✔ Đổi giá và VAT chỉ tác động dòng mới, sửa số lượng giữ snapshot (214.000295ms)
+✔ Chuyển và gộp nguyên tử, giữ liên kết nguồn, không mất dòng hủy (186.830966ms)
+✔ Trần giảm giá, bắt buộc lý do, tạm tính riêng (145.815408ms)
+✔ Thu từng phần, thối tiền, gửi lại không thu trùng, đối soát theo món (338.077777ms)
+✔ Thu chi tiền mặt, đếm lệch, khóa ca (121.255998ms)
+✔ Hoàn cả phiếu vào ca mới, không sửa chứng từ cũ (204.901335ms)
+✔ Đua thêm món với trả hết, VOID có bản ghi đảo, nhật ký phân quyền (192.538573ms)
+✔ VAT đã gồm, hủy dòng cuối trả bàn trống (132.814775ms)
+✔ Tạo, ẩn danh mục, chặn đổi bàn có khách, rollback gộp vượt trần sau khi chuyển dòng (494.716252ms)
+✔ Giá 1 đồng, VAT và trần giảm giá không tạo phiếu 0 đồng bị kẹt (185.516879ms)
+✔ Kho theo đơn vị bán, chống âm, hủy trả kho, đảo tiền không tự nhập kho (598.976518ms)
+✔ Postgres RLS, cấm ghi trực tiếp, chặn tài khoản không có quyền (69.348245ms)
+✔ Postgres 01:59:59 và 02:00 Việt Nam (7.890015ms)
+✔ pg_dump ngoài DB, khôi phục DB mới và kiểm tra toàn bộ bảng cùng quyền RPC (470.681967ms)
+✔ Node HTTP → giả lập Auth/PostgREST → RPC thật, refresh JWT, RLS, ghi tiền và đọc CSV (146.304829ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4321.782492

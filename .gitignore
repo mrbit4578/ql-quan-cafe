@@ -1,0 +1,8 @@
+.env*
+!.env.example
+var/
+*.dump
+*.log
+node_modules/
+.vercel/
+__pycache__/

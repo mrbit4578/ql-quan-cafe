@@ -1,0 +1,361 @@
+{
+ "setting": {
+  "TÊN QUÁN": "CÀ PHÊ THU XƯA",
+  "ĐỊA CHỈ": "Số 124, Đường 30/4, KV3, P. Hưng Lợi, Q. Ninh Kiều, TP. Cần Thơ",
+  "ĐIỆN THOẠI": "0292. 378. 982",
+  "EMAIL": "abc@gmail.com"
+ },
+ "areas": [
+  {
+   "name": "Phòng thường",
+   "tables": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "A12"
+   ]
+  },
+  {
+   "name": "Phòng VIP",
+   "tables": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ]
+  },
+  {
+   "name": "Phòng Salon",
+   "tables": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  }
+ ],
+ "menu": [
+  {
+   "group": "Cafe",
+   "name": "Cà Phê Cốt Dừa",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà phê đá",
+   "unit": "LY",
+   "price": 10000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà phê đen",
+   "unit": "LY",
+   "price": 8000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà Phê Espresso",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà Phê Mocha",
+   "unit": "LY",
+   "price": 16000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà Phê Rượu",
+   "unit": "LY",
+   "price": 17000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà Phê Rượu Kiểu Ireland",
+   "unit": "LY",
+   "price": 14000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà phê sửa",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà Phê Trứng",
+   "unit": "LY",
+   "price": 12000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà Phê Truyền Thống",
+   "unit": "LY",
+   "price": 14000
+  },
+  {
+   "group": "Cafe",
+   "name": "Cà Phê Ý",
+   "unit": "LY",
+   "price": 17000
+  },
+  {
+   "group": "Nước có ga",
+   "name": "7 Up",
+   "unit": "CHAI",
+   "price": 8000
+  },
+  {
+   "group": "Nước có ga",
+   "name": "Pepsi",
+   "unit": "LON",
+   "price": 18000
+  },
+  {
+   "group": "Nước có ga",
+   "name": "Red Bull",
+   "unit": "LON",
+   "price": 16000
+  },
+  {
+   "group": "Nước có ga",
+   "name": "Rum",
+   "unit": "LON",
+   "price": 12000
+  },
+  {
+   "group": "Nước có ga",
+   "name": "Rum & Coke",
+   "unit": "LON",
+   "price": 12000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Bưởi",
+   "unit": "LY",
+   "price": 14000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Cà Rốt",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước cam",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Cam",
+   "unit": "LY",
+   "price": 18000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Ép Cà Rốt Và Nước Cam",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Ép Dứa Và Nước Cam",
+   "unit": "LY",
+   "price": 18000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Ép Dứa Và Nước Chanh Leo",
+   "unit": "LY",
+   "price": 8000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Ép Dứa Và Nước Táo",
+   "unit": "LY",
+   "price": 12000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Ép Hoa Quả Tổng Hợp",
+   "unit": "LY",
+   "price": 12000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước ép thơm",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Hoa Quả Tươi",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Ổi",
+   "unit": "LY",
+   "price": 10000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Quả Cóc",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Táo",
+   "unit": "LY",
+   "price": 17000
+  },
+  {
+   "group": "Nước ép",
+   "name": "Nước Xoài",
+   "unit": "LY",
+   "price": 14000
+  },
+  {
+   "group": "Nước ngọt",
+   "name": "Coca cola",
+   "unit": "LON",
+   "price": 12000
+  },
+  {
+   "group": "Nước ngọt",
+   "name": "Ô long",
+   "unit": "CHAI",
+   "price": 18000
+  },
+  {
+   "group": "Nước ngọt",
+   "name": "Pepsi",
+   "unit": "LON",
+   "price": 12000
+  },
+  {
+   "group": "Nước ngọt",
+   "name": "RedBull",
+   "unit": "LON",
+   "price": 15000
+  },
+  {
+   "group": "Nước ngọt",
+   "name": "Rồng đỏ",
+   "unit": "LON",
+   "price": 14000
+  },
+  {
+   "group": "Nước ngọt",
+   "name": "Trà xanh",
+   "unit": "CHAI",
+   "price": 17000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh Tố",
+   "unit": "LY",
+   "price": 14000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh tố bơ",
+   "unit": "LY",
+   "price": 18000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh Tố Bơ",
+   "unit": "LY",
+   "price": 15000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh tố cà chua",
+   "unit": "LY",
+   "price": 16000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh Tố Chanh Leo",
+   "unit": "LY",
+   "price": 18000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh tố dâu",
+   "unit": "LY",
+   "price": 18000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh Tố Dâu Tây",
+   "unit": "LY",
+   "price": 16000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh tố đu đủ",
+   "unit": "LY",
+   "price": 14000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh Tố Dừa",
+   "unit": "LY",
+   "price": 14000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh Tố Dưa Hấu",
+   "unit": "LY",
+   "price": 17000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh Tố Mãng Cầu",
+   "unit": "LY",
+   "price": 18000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh tố mảng cầu",
+   "unit": "LY",
+   "price": 16000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh tố xoài",
+   "unit": "LY",
+   "price": 17000
+  },
+  {
+   "group": "Sinh tố",
+   "name": "Sinh Tố Xoài",
+   "unit": "LY",
+   "price": 15000
+  }
+ ]
+}

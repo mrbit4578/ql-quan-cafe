@@ -1,0 +1,10 @@
+var
+.env*
+tests
+ops
+scripts
+sql
+evidence
+*.dump
+*.md
+*.log

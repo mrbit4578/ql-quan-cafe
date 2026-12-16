@@ -1,0 +1,15 @@
+{
+  "name": "thu-xua-pos",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/local.test.js tests/http.test.js",
+    "test:pg": "node --test tests/pg.test.js",
+    "seed": "node scripts/seed.js",
+    "backup": "node scripts/file.js backup",
+    "restore": "node scripts/file.js restore"
+  }
+}

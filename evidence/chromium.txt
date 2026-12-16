@@ -1,0 +1,9 @@
+http://127.0.0.1:60745
+Chromium 156.0.8078.79
+PASS second browser context sees A1 by polling, waiter cannot take payment
+tam.pdf 80.09 mm CÀ PHÊ THU XƯA Số 124, Đường 30/4, KV3, P. Hưng Lợi, Q. Ninh Kiều, TP. Cần Thơ ĐT 0292. 378. 982 PHIẾU TẠM Chưa thanh toán đủ Số phiếu 20261216-0001 Bàn A1
+PASS simulated lost response after server commit, reload, same key retry
+bill.pdf 80.09 mm CÀ PHÊ THU XƯA Số 124, Đường 30/4, KV3, P. Hưng Lợi, Q. Ninh Kiều, TP. Cần Thơ ĐT 0292. 378. 982 HÓA ĐƠN Đã thanh toán Số phiếu 20261216-0001 Bàn A1 Ca 831
+lai.pdf 80.09 mm CÀ PHÊ THU XƯA Số 124, Đường 30/4, KV3, P. Hưng Lợi, Q. Ninh Kiều, TP. Cần Thơ ĐT 0292. 378. 982 BẢN IN LẠI HÓA ĐƠN · Lần in 2 Đã thanh toán Số phiếu 20261
+PASS browser inventory and separate branches
+PASS Chromium · login, shift, floor, search, qty, split payment, receipts, CSV, menu, audit, 390px

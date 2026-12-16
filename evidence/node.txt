@@ -1,0 +1,35 @@
+
+> thu-xua-pos@1.0.0 test
+> node --test tests/local.test.js tests/http.test.js
+
+✔ HTTP giới hạn tài nguyên tĩnh, 401, 403, logout thu hồi phiên (91.486324ms)
+✔ HTTP hai phiên, idempotency và tải CSV UTF-8 BOM (27.085599ms)
+✔ Supabase adapter dùng JWT người dùng, publishable key, ánh xạ lỗi PostgREST (giả lập HTTP) (2.011983ms)
+✔ Hai chi nhánh độc lập dữ liệu, tách phiên, chặn mã lạ (17.66337ms)
+✔ Vercel thiếu cấu hình không được rơi về file demo (1.252556ms)
+✔ Seed lặp lại và nhãn ổn định (25.458733ms)
+✔ Chặn phục vụ mở ca, xem doanh thu và sửa giá (3.971787ms)
+✔ Hai máy mở cùng bàn, rollback nếu món sai, một số phiếu (3.581362ms)
+✔ Chung khóa cùng lúc, replay sau đổi version, từ chối tái dùng sai (1.849099ms)
+✔ Đổi giá và VAT chỉ tác động dòng mới, sửa số lượng giữ snapshot (7.010828ms)
+✔ Chuyển và gộp nguyên tử, giữ liên kết nguồn, không mất dòng hủy (5.254768ms)
+✔ Trần giảm giá, bắt buộc lý do, tạm tính riêng (4.750704ms)
+✔ Thu từng phần, thối tiền, gửi lại không thu trùng, đối soát theo món (8.929651ms)
+✔ Thu chi tiền mặt, đếm lệch, khóa ca (3.556476ms)
+✔ Hoàn cả phiếu vào ca mới, không sửa chứng từ cũ (9.314478ms)
+✔ Đua thêm món với trả hết, VOID có bản ghi đảo, nhật ký phân quyền (8.106668ms)
+✔ VAT đã gồm, hủy dòng cuối trả bàn trống (6.452072ms)
+✔ Tạo, ẩn danh mục, chặn đổi bàn có khách, rollback gộp vượt trần sau khi chuyển dòng (21.342329ms)
+✔ Giá 1 đồng, VAT và trần giảm giá không tạo phiếu 0 đồng bị kẹt (6.335707ms)
+✔ Kho theo đơn vị bán, chống âm, hủy trả kho, đảo tiền không tự nhập kho (19.996484ms)
+✔ Sao lưu tự động, restore nguyên vẹn, từ chối tệp hỏng và ghi đè (4.777314ms)
+✔ BOM CSV, công thức sau khoảng trắng, tab, nháy và xuống dòng (0.433108ms)
+✔ Giờ cắt và hai lần thanh toán hai ngày kinh doanh khác nhau (5.538093ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 286.880109
