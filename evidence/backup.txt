@@ -1,0 +1,27 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> thu-xua-cloudflare@2.0.0 test:backup
+> node --test tests/backup.integration.js
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+Restored {"key":"pos-v2/SOURCE/2026-12-16T07-09-56.675Z-dbb8d910-2cfe-4e11-8aed-e2f88f66c072.sql","verified":true,"version":4,"audit":4,"dishes":51,"desks":28,"tickets":1,"serving":1,"net":15000,"sessions":0,"broken_fk":0}
+✔ Wrangler local D1 → R2 → D1 sạch, SHA/HMAC, không đưa phiên vào backup, chặn ghi đè (26991.777466ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27373.230682

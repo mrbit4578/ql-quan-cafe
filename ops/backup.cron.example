@@ -1,7 +1,5 @@
-# crontab -e for the backup account on an external host. Server time zone applies.
-# .pg_service.conf must define [cafe-backup] and .pgpass must be mode 0600.
-SHELL=/bin/sh
-PATH=/usr/local/bin:/usr/bin:/bin
-PGSERVICE=cafe-backup
-BACKUP_DIR=/srv/backup/thu-xua
-15 3 * * * /bin/sh /opt/thu-xua/ops/dump.sh
+# On a trusted machine. Use an absolute Node path if it is not on PATH.
+# /etc/thu-xua-backup.env belongs to the backup account, mode 0600.
+# It exports CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, BACKUP_SIGNING_KEY.
+# Choose the server timezone in crontab. Schedule off-hours, never alongside the R2 job.
+20 3 * * * cd /opt/thu-xua && . /etc/thu-xua-backup.env && /usr/bin/node ops/backup.js --remote --database DB --dir /srv/backup/thu-xua

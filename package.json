@@ -1,15 +1,25 @@
 {
-  "name": "thu-xua-pos",
-  "version": "1.0.0",
-  "type": "module",
+  "name": "thu-xua-cloudflare",
   "private": true,
-  "engines": { "node": ">=22" },
+  "type": "module",
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261208.1",
+    "wrangler": "4.173.1"
+  },
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test tests/local.test.js tests/http.test.js",
-    "test:pg": "node --test tests/pg.test.js",
+    "test": "node --test tests/*.test.js",
     "seed": "node scripts/seed.js",
-    "backup": "node scripts/file.js backup",
-    "restore": "node scripts/file.js restore"
+    "dev": "wrangler dev",
+    "start": "node scripts/local.js",
+    "build:pages": "cd pages && wrangler pages functions build --outdir=../.wrangler/pages-build",
+    "staff": "node scripts/staff.js",
+    "backup": "node ops/backup.js",
+    "restore": "node ops/restore.js",
+    "test:backup": "node --test tests/backup.integration.js"
   }
 }

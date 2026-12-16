@@ -1,0 +1,11 @@
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+PASS Pages static assets, Pages Function, private Worker service binding
+PASS CLI staff, D1 migration/seed, login, open shift, logout, 401

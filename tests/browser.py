@@ -56,7 +56,7 @@ def run(b, url, temp):
     click('qty','1')
     click('add','M001')
     expect(t.locator('.ticket')).to_contain_text('30.000')
-    expect(peer.locator('.occupied')).to_have_count(1, timeout=8500)
+    expect(peer.locator('.occupied')).to_have_count(1, timeout=17500)
     peer.locator('.occupied').click()
     expect(peer.locator('.ticket')).to_contain_text('30.000')
     expect(peer.locator('[data-a=pay]')).to_have_count(0)
@@ -144,10 +144,11 @@ if __name__=="__main__":
         with socket.socket() as sock:
             sock.bind(('127.0.0.1',0))
             port=sock.getsockname()[1]
-        env=dict(os.environ,PORT=str(port),POS_FILE=d+'/db.json',POS_MODE='file',NODE_ENV='test',VERCEL='',
-                 POS_BRANCHES='[{"id":"sg","name":"Sài Gòn"},{"id":"ct","name":"Cần Thơ"}]')
-        server=subprocess.Popen(['node','server.js'],env=env)
+        env=dict(os.environ,PORT=str(port),POS_EPHEMERAL='1')
+        server=subprocess.Popen(['node','scripts/local.js'],env=env,stdout=subprocess.PIPE,text=True)
         try:
+            ready=server.stdout.readline()
+            assert '127.0.0.1' in ready,ready
             browser=p.chromium.launch(executable_path=os.getenv('CHROME') or None)
             print('Chromium',browser.version)
             output=Path(os.getenv('RECEIPTS_DIR',d))

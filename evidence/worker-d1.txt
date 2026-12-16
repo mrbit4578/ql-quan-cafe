@@ -1,0 +1,55 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> thu-xua-cloudflare@2.0.0 test
+> node --test tests/*.test.js
+
+✔ D1 export API mô phỏng polling bookmark, không gửi token tới URL ký (4.589846ms)
+✔ Cron Worker workerd nhận stream SQL thử, ghi bucket R2 Miniflare, đối chiếu checksum và chữ ký (3596.323591ms)
+✔ Lịch polling chủ động, nghỉ, lỗi và giờ cắt tùy chọn (4.313695ms)
+✔ CSV BOM giữ dấu tiếng Việt, vô hiệu công thức, nháy kép và xuống dòng (0.447294ms)
+✔ Seed lặp lại và nhãn ổn định (4051.081567ms)
+✔ Chặn phục vụ mở ca, xem doanh thu và sửa giá (35.478427ms)
+✔ Hai máy mở cùng bàn, rollback nếu món sai, một số phiếu (35.918711ms)
+✔ Chung khóa cùng lúc, replay sau đổi version, từ chối tái dùng sai (17.501811ms)
+✔ Đổi giá và VAT chỉ tác động dòng mới, sửa số lượng giữ snapshot (56.21825ms)
+✔ Chuyển và gộp nguyên tử, giữ liên kết nguồn, không mất dòng hủy (43.968148ms)
+✔ Trần giảm giá, bắt buộc lý do, tạm tính riêng (38.447093ms)
+✔ Thu từng phần, thối tiền, gửi lại không thu trùng, đối soát theo món (101.220032ms)
+✔ Thu chi tiền mặt, đếm lệch, khóa ca (33.306562ms)
+✔ Hoàn cả phiếu vào ca mới, không sửa chứng từ cũ (64.692673ms)
+✔ Đua thêm món với trả hết, VOID có bản ghi đảo, nhật ký phân quyền (44.335172ms)
+✔ VAT đã gồm, hủy dòng cuối trả bàn trống (40.811104ms)
+✔ Tạo, ẩn danh mục, chặn đổi bàn có khách, rollback gộp vượt trần sau khi chuyển dòng (138.684463ms)
+✔ Giá 1 đồng, VAT và trần giảm giá không tạo phiếu 0 đồng bị kẹt (51.821641ms)
+✔ Kho theo đơn vị bán, chống âm, hủy trả kho, đảo tiền không tự nhập kho (145.969066ms)
+✔ Phiên Cookie, sai mật khẩu, chống gửi từ nguồn khác, 401, khóa user, logout và cô lập chi nhánh (27.861625ms)
+✔ SQLite trigger từ chối sửa chứng từ gốc, audit, dòng tiền, ca đã khóa (99.373708ms)
+POS internal error Error D1_ERROR: rollback-test: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)
+✔ Lỗi SQL ở cuối D1.batch rollback cả version, audit, tiền và trạng thái (66.563999ms)
+✔ Cưỡng bức hai batch cùng đọc một version trước khi ghi, chỉ một CAS thắng (113.726177ms)
+D1 state {"full":{"reads":58,"writes":0,"queries":5,"batches":1},"poll":{"reads":3,"writes":0,"queries":1,"batches":0},"withCache":{"reads":5,"writes":0,"queries":3,"batches":1}}
+D1 start min/max rows_written 3 3 max statements 5
+D1 open min/max rows_written 8 10 max statements 13
+D1 add min/max rows_written 4 4 max statements 9
+D1 discount min/max rows_written 4 4 max statements 7
+D1 cancel min/max rows_written 4 6 max statements 10
+D1 pay min/max rows_written 7 7 max statements 8
+D1 move min/max rows_written 5 5 max statements 9
+D1 merge min/max rows_written 5 5 max statements 10
+D1 reverse min/max rows_written 8 11 max statements 10
+D1 print min/max rows_written 5 5 max statements 8
+D1 close min/max rows_written 4 4 max statements 7
+D1 stock min/max rows_written 5 5 max statements 9
+✔ Đo metadata D1 thật trong Miniflare, poll không ghi, cache danh mục (11.904066ms)
+✔ 02:00 Việt Nam, ngày thanh toán từng phần, số phiếu reset và doanh thu qua ngày (234.355175ms)
+✔ Worker gộp snapshot khi ghi, chỉ trả một mã thay đổi, tải đủ khi bỏ lỡ nhiều lần (17.00369ms)
+✔ Phân trang doanh thu 101 lần thu và giữ mốc khi có khoản mới (480.583514ms)
+✔ Phiếu sát giới hạn vẫn thu được nhiều lần và ghi được thời điểm đóng (60.86192ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6336.411073

@@ -1,10 +1,11 @@
 import {seed} from '../src/seed.js'
 import {writeFileSync} from 'node:fs'
-const d=seed()
-const sql=['-- Generated from data/seed.sample.json. Keeps edited rows on rerun.','begin;']
-for(const [name,rows] of Object.entries({settings:[{id:1,...d.settings}],areas:d.areas,tables:d.tables,menu_groups:d.groups,menu_items:d.menu})) {
-  const cols=Object.keys(rows[0])
-  const values=rows.map(r=>'('+cols.map(c=>r[c]===null?'null':typeof r[c]==='string'?"'"+r[c].replaceAll("'","''")+"'":r[c]).join(', ')+')')
-  sql.push('insert into cafe.'+name+' ('+cols.join(', ')+') values\n'+values.join(',\n')+'\non conflict (id) do nothing;')
-}
-writeFileSync(new URL('../sql/002_seed.sql',import.meta.url),sql.join('\n')+'\ncommit;\n')
+const {settings,areas,tables,groups,menu}=seed()
+const body=v=>"'"+JSON.stringify(v).replaceAll("'","''")+"'"
+const rows=menu.map(x=>"INSERT OR IGNORE INTO menu_items(id,body) VALUES ('"+x.id+"',"+body(x)+");")
+writeFileSync(new URL('../data/seed.d1.sql',import.meta.url),[
+  '-- Only missing IDs are added. Do not seed before disaster recovery.',
+  "INSERT OR IGNORE INTO control(id,v,catalog_v,cutoff,live) VALUES (1,0,0,'02:00',NULL);",
+  'INSERT OR IGNORE INTO catalog(id,body) VALUES (1,'+body({settings,areas,tables,groups})+');',
+  ...rows,''
+].join('\n'))

@@ -22,9 +22,5 @@ export function seed(db={}) {
     add('menu',{id:code,group_id:id('G',groups.indexOf(group)),code,stock:null,
       name:twin?name+' · '+code:name,unit,price})
   })
-  for(const k of ['orders','payments','shifts','cash','prints','audit','reversals','stock_log']) db[k]??=[]
-  db.v??=0
-  db.keys??={}
-  db.counters??={}
   return db
 }

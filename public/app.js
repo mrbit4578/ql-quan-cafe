@@ -1,3 +1,5 @@
+import {summarize,exportReport} from './report.js'
+import {delayFor} from './poll.js'
 import {esc as h,money as m,when,receipt,states} from './receipt.js'
 const $=s=>document.querySelector(s)
 const root=$('#root'),modal=$('#modal')
@@ -50,11 +52,23 @@ function message(msg,bad=false) {
   el.hidden=false
   timeout=setTimeout(()=>el.hidden=true,4200)
 }
+const syncInfo=()=>({view:page,user:s?.me.id,catalog_v:s?.catalog_v})
+async function reportData(p){
+  const events=[]
+  let cursor,ceiling
+  do {
+    const part=await api('report',{...p,cursor,ceiling})
+    events.push(...part.items)
+    cursor=part.cursor
+    ceiling=part.ceiling
+  } while(cursor)
+  return summarize(events)
+}
 async function api(action,p={}) {
   let res
   try {
     res=await fetch('/api/pos',{method:'POST',headers:{'Content-Type':'application/json','X-POS':'1',...(branch?{'X-POS-Branch':branch}:{})},
-      body:JSON.stringify({action,p}),signal:AbortSignal.timeout(22000)})
+      body:JSON.stringify({action,p,...(action==='write'?{sync:syncInfo()}:{})}),signal:AbortSignal.timeout(22000)})
   } catch {status(false);throw Error('Mất kết nối. Kiểm tra mạng và đối soát trước khi thu lại.')}
   if(!res.ok) {
     const out=await res.json().catch(()=>({}))
@@ -71,6 +85,7 @@ function error(e) {
 }
 function login() {
   epoch++
+  clearTimeout(timer)
   s=null;page='floor';table=null;pending=null;report=null;period=null;log=[]
   modal.close();$('#paper').innerHTML=''
   root.innerHTML=`<main class="login">
@@ -101,15 +116,25 @@ function remember(p) {
     else sessionStorage.removeItem(k)
   }
 }
-async function refresh(force=true) {
+async function refresh(force=true,snapshot) {
   const e=epoch
-  const r=await api('state',force||!s?{}:{v:s.v,day:s.day,role:s.me.role})
+  const r=snapshot||await api('state',{...syncInfo(),...(!force&&s?{v:s.v,day:s.day,role:s.me.role}:{})})
   if(e!==epoch || r.same)return
   if(!force && (busy||modal.open||pending))return
+  if(s && s.me.id!==r.me.id){
+    login()
+    throw Error('Tài khoản của tab đã thay đổi. Vui lòng đăng nhập lại.')
+  }
   if(!s)pending=JSON.parse(sessionStorage.getItem('pos:'+branch+':'+r.me.id)||'null')
   if(!force && table && order(table)?.id!==r.orders.find(o=>o.table_id===table)?.id) {
     table=null
     message('Phiếu của bàn đã đổi trên máy khác. Hãy chọn lại bàn.',true)
+  }
+  if(!r.menu)Object.assign(r,{areas:s.areas,tables:s.tables,settings:s.settings,groups:s.groups,menu:s.menu})
+  if(r.updatedItem){
+    r.menu=[...r.menu]
+    const i=r.menu.findIndex(x=>x.id===r.updatedItem.id)
+    r.menu[i<0?r.menu.length:i]=r.updatedItem
   }
   s=r
   if(!s.areas.some(x=>x.id===area&&x.active))area=s.areas.find(x=>x.active)?.id
@@ -144,7 +169,7 @@ async function write(op,data={},retry=false) {
   if(p.op==='close')message('Đã chốt ca · Chênh lệch '+m(result.difference))
   else if(p.op==='pay')message('Thối lại '+m(result.change)+' · Còn thu '+m(result.remaining))
   else if(p.op!=='print')message('Đã lưu · '+ops[p.op])
-  await refresh()
+  await refresh(true,result.snapshot)
   if(p.op==='print') {
     const b=await api('bill',{id:p.id})
     if(result.kind==='TEMP' && (b.status!=='OPEN'||result.v!==s.v))
@@ -176,6 +201,7 @@ function render() {
     ${!s.shift && page==='floor'?`<div class="notice">${till()?'Mở ca để bắt đầu nhận món.':'Chờ thu ngân mở ca để nhận món.'}</div>`:''}
     ${({floor,shift,report:reports,admin,audit})[page]()}</main></div>`
   status(connected)
+  schedule()
 }
 function floor() {
   const t=find('tables',table)
@@ -260,7 +286,7 @@ function setPeriod(mode) {
 }
 async function loadReport(){
   if(!period || period.mode!=='custom')setPeriod(period?.mode||'today')
-  report=await api('report',period)
+  report=await reportData(period)
 }
 function bars(title,rows) {
   const max=Math.max(...rows.map(x=>Math.abs(x[1])),1)
@@ -281,7 +307,7 @@ function reports() {
   <div class="charts">${bars(chartMode==='week'?'Theo tuần · ngày đầu tuần':'Theo thời gian',Object.entries(times).sort())}
     ${bars('Theo thứ',r.week.map((n,i)=>[i===6?'Chủ nhật':'Thứ '+(i+2),n]))}${bars('Theo món',r.items.map(x=>[x.name,x.amount]))}</div>
   <section class="panel pad"><div class="pair wrap"><h2>Lịch sử thanh toán</h2>${btn('csv','Xuất CSV giao dịch','','events')}</div>
-    <p>Chọn số phiếu để xem, in lại hoặc hoàn tiền.</p>
+    <p>Chọn số phiếu để xem, in lại hoặc hoàn tiền. Bấm Áp dụng để cập nhật dữ liệu.</p>
     ${grid(['Số phiếu','Bàn','Ngày KD','Thời điểm','Loại','Phương thức','Số tiền'],[...r.events].reverse().map(e=>[btn('view',h(e.number),'link',e.order_id),h(e.table_name),today(e.business_date),when(e.at),states[e.kind]||'Thu',e.method==='cash'?'Tiền mặt':'Chuyển khoản',m(e.amount)]))}</section>
   <section class="panel pad"><div class="pair wrap"><h2>Doanh thu theo món</h2>${btn('csv','Xuất CSV món','','items')}</div>
     <p>Doanh thu ghi theo từng lần thu. Số lượng ghi khi thu đủ dòng món.</p>
@@ -353,7 +379,7 @@ async function action(a,id) {
     case 'retry':return write(null,{},true)
     case 'dismiss':return modal.close()
     case 'page':page=id;table=null;filter='all';await refresh();return
-    case 'shift':page='shift';break
+    case 'shift':page='shift';await refresh();return
     case 'area':area=id;filter='all';break
     case 'filter':filter=id;break
     case 'table':table=id;area=find('tables',id).area_id;group=search='';qty=1;window.scrollTo(0,0);break
@@ -406,7 +432,7 @@ async function action(a,id) {
     case 'audit-first':log=await api('audit');break
     case 'audit-more':log=await api('audit',{before:log.at(-1).v});break
     case 'csv':{
-      const blob=await api('csv',{...period,mode:id})
+      const blob=new Blob([exportReport(report,id)],{type:'text/csv;charset=utf-8'})
       const link=document.createElement('a')
       link.href=URL.createObjectURL(blob);link.download=`${id}-${period.from}-${period.to}.csv`;link.click()
       setTimeout(()=>URL.revokeObjectURL(link.href),3000)
@@ -443,7 +469,7 @@ document.addEventListener('submit',e=>{
       await api('login',f);await refresh()
     }
     else if(e.target.id==='range') {
-      const r=await api('report',f)
+      const r=await reportData(f)
       period={...f,mode:'custom'};report=r;render()
     } else if(dialogSubmit)await dialogSubmit(f)
   })
@@ -464,12 +490,26 @@ document.addEventListener('input',e=>{
 })
 window.addEventListener('afterprint',()=>{$('#paper').innerHTML=''})
 window.addEventListener('offline',()=>status(false))
-setInterval(async()=>{
-  if(!s||busy||polling||document.hidden||modal.open||pending||document.activeElement?.matches('input,select'))return
+let timer,lastInput=Date.now(),failures=0
+function schedule(ms){
+  clearTimeout(timer)
+  if(document.hidden||!s||['audit','report'].includes(page))return
+  timer=setTimeout(tick,ms??delayFor(page,!!s.shift,Date.now()-lastInput,failures))
+}
+async function tick(){
+  if(!s||document.hidden)return
+  if(busy||polling||modal.open||pending||document.activeElement?.matches('input,select'))return schedule()
   polling=true
-  try{await refresh(false)}catch(e){if(e.status===403){login();error(e)}else status(false)}
-  finally{polling=false}
-},5000)
+  try{await refresh(false);failures=0}
+  catch(e){if(e.status===403){login();error(e)}else{status(false);failures++}}
+  finally{polling=false;schedule()}
+}
+for(const type of ['pointerdown','keydown'])document.addEventListener(type,()=>{
+  if(s && Date.now()-lastInput>120000)schedule(1000)
+  lastInput=Date.now()
+})
+document.addEventListener('visibilitychange',()=>schedule(500))
+window.addEventListener('online',()=>schedule(500))
 try {
   const mode=await api('mode');local=mode.local;demo=mode.demo;sites=mode.branches
   branch=sites.find(x=>x.id===sessionStorage.getItem('pos-site'))?.id||sites[0].id

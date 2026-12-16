@@ -1,8 +1,10 @@
 .env*
-!.env.example
-var/
-*.dump
-*.log
+.dev.vars*
+.wrangler/
 node_modules/
-.vercel/
+.backups/
+.private/
+*.log
+*.sql.gz
+*.db*
 __pycache__/

@@ -1,0 +1,54 @@
+v24.24.0
+11.21.3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+thu-xua-cloudflare@2.0.0 /workspace/scratch/928863c2c437/cf-check
+├── esbuild@0.28.2
+├─┬ miniflare@5.20261208.1
+│ └── workerd@1.20261208.1
+└─┬ wrangler@4.173.1
+  ├─┬ @cloudflare/unenv-preset@2.16.2
+  │ └── workerd@1.20261208.1 deduped
+  ├── esbuild@0.28.2 deduped
+  ├── miniflare@5.20261208.1 deduped
+  └── workerd@1.20261208.1 deduped
+
+JS syntax passed
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> thu-xua-cloudflare@2.0.0 seed
+> node scripts/seed.js
+
+SQL seed reproduced
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> thu-xua-cloudflare@2.0.0 build:pages
+> cd pages && wrangler pages functions build --outdir=../.wrangler/pages-build
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+✨ Compiled Worker successfully
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+Total Upload: 35.04 KiB / gzip: 11.01 KiB
+Your Worker has access to the following bindings:
+Binding                                                           Resource                  
+env.DB (thu-xua)                                                  D1 Database               
+env.LOGIN_LIMIT (12 requests/60s)                                 Rate Limit                
+env.SITES ("[{"id":"main","name":"Thu Xưa","bindi...")            Environment Variable      
+
+--dry-run: exiting now.
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+Total Upload: 4.51 KiB / gzip: 2.05 KiB
+Your Worker has access to the following bindings:
+Binding                                       Resource                  
+env.VAULT (thu-xua-backup)                    R2 Bucket                 
+env.ACCOUNT_ID ("REPLACE_ACCOUNT_ID")         Environment Variable      
+env.SOURCE_D1_ID ("REPLACE_DATABASE_ID")      Environment Variable      
+env.BRANCH ("main")                           Environment Variable      
+env.MAX_BYTES ("350000000")                   Environment Variable      
+
+--dry-run: exiting now.

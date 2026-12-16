@@ -1,0 +1,21 @@
+name = "thu-xua-api"
+main = "worker/index.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+SITES = '[{"id":"main","name":"Thu Xưa","binding":"DB"}]'
+
+[[d1_databases]]
+binding = "DB"
+database_name = "thu-xua"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "LOGIN_LIMIT"
+namespace_id = "8301"
+[ratelimits.simple]
+limit = 12
+period = 60
